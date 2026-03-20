@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <title>The Patiala Kitchen - Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B6F47 0%, #6B5839 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8B6F47 0%, #A0826D 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid #D4AF37;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(45deg, transparent 48%, rgba(212,175,55,0.03) 49%, rgba(212,175,55,0.03) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(212,175,55,0.03) 49%, rgba(212,175,55,0.03) 51%, transparent 52%);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 14px;
+            font-style: italic;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 20px;
+            position: relative;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: #8B6F47;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            display: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn.show {
+            display: block;
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+            background: #6B5839;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #8B6F47;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border: 2px solid #D4AF37;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .category-card:active {
+            transform: scale(0.98);
+            background: #FFF8DC;
+            border-color: #8B6F47;
+        }
+
+        .category-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #8B6F47;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-count {
+            font-size: 12px;
+            color: #666;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dishes-container {
+            position: relative;
+            padding: 25px;
+            border-radius: 10px;
+            background: white;
+            border: 2px dashed #D4AF37;
+            box-shadow: inset 0 0 0 1px rgba(212,175,55,0.2);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139,111,71,0.02) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(212,175,55,0.02) 0%, transparent 50%);
+        }
+
+        .dishes-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(90deg, transparent 0%, rgba(212,175,55,0.01) 50%, transparent 100%),
+                linear-gradient(180deg, transparent 0%, rgba(139,111,71,0.01) 50%, transparent 100%);
+            pointer-events: none;
+            border-radius: 8px;
+        }
+
+        .dishes-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dish-card {
+            background: white;
+            border-left: 5px solid #D4AF37;
+            padding: 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .dish-card:hover {
+            box-shadow: 0 4px 12px rgba(139,111,71,0.15);
+            transform: translateY(-2px);
+            background: #FFFAF0;
+        }
+
+        .dish-info {
+            flex: 1;
+            padding-right: 10px;
+        }
+
+        .dish-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .dish-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .dish-desc {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+
+        .dish-price {
+            font-size: 14px;
+            font-weight: 600;
+            color: #D4AF37;
+            text-align: right;
+            min-width: 70px;
+            padding: 5px 0;
+        }
+
+        .price-dual {
+            font-size: 11px;
+            color: #999;
+            display: block;
+        }
+
+        .note {
+            font-size: 11px;
+            color: #999;
+            font-style: italic;
+            margin-top: 3px;
+            display: block;
+        }
+
+        .info-bar {
+            background: linear-gradient(135deg, #f0ebe5 0%, #f5f0ea 100%);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px dashed #D4AF37;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .veg-indicator {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #228B22;
+            border-radius: 2px;
+            margin-right: 6px;
+            vertical-align: middle;
+            background: rgba(34,139,34,0.1);
+        }
+
+        .nonveg-indicator {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #8B0000;
+            border-radius: 2px;
+            margin-right: 6px;
+            vertical-align: middle;
+            background: rgba(139,0,0,0.1);
+        }
+
+        .category-card:hover {
+            border-color: #8B6F47;
+            box-shadow: 0 4px 12px rgba(139, 111, 71, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            header {
+                padding: 20px 15px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .dishes-container {
+                padding: 15px;
+            }
+        }
+
+        .disclaimer {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #f9f9f9 100%);
+            border-radius: 6px;
+            border: 1px dashed #D4AF37;
+        }
+
+        /* Decorative text at bottom */
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .contact-bar {
+            background: linear-gradient(135deg, #D4AF37 0%, #C4943F 100%);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+            border: 2px solid #8B6F47;
+        }
+
+        .contact-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        .contact-number:active {
+            transform: scale(0.98);
+        }
+
+        .contact-hint {
+            font-size: 11px;
+            color: #555;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🥘 The Patiala Kitchen</div>
+            <div class="tagline">जी आया नु - Welcome to authentic Punjabi cuisine</div>
+        </header>
+
+        <div class="content">
+            <!-- Categories Section -->
+            <div id="categoriesSection" class="section active">
+                <div class="section-title">Browse Our Menu</div>
+                <div class="categories-grid" id="categoriesGrid"></div>
+                <div class="info-bar">
+                    📱 Tap a category to explore our delicious menu
+                </div>
+                <div class="contact-bar">
+                    <div class="contact-label">📞 For Orders & Reservations:</div>
+                    <div class="contact-number" id="mobileNumber">+91 XXXXXXXXXX</div>
+                    <div class="contact-hint">Tap to call</div>
+                </div>
+            </div>
+
+            <!-- Dishes Section -->
+            <div id="dishesSection" class="section">
+                <div class="nav-bar">
+                    <button class="back-btn show" onclick="goBack()">← Back</button>
+                    <div class="section-title" style="margin: 0; flex: 1; text-align: center; font-size: 20px;" id="categoryTitle"></div>
+                </div>
+                <div class="dishes-container">
+                    <div class="dishes-list" id="dishesList"></div>
+                </div>
+                <div class="info-bar">
+                    <span class="veg-indicator"></span>Vegetarian &nbsp;&nbsp;|&nbsp;&nbsp;
+                    <span class="nonveg-indicator"></span>Non-Vegetarian
+                </div>
+                <div class="disclaimer">
+                    All prices in INR • GST applicable • 10% service charge levied • Seasonal items may vary
+                </div>
+                <div class="footer-text">
+                    Thank you for choosing The Patiala Kitchen ✨
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuData = {
+            "Soups": [
+                { name: "Sweet corn soup veg/non veg", price: "260/290", veg: true, desc: "Sweet corn soup made with corn kernels, spices and herbs" },
+                { name: "Hot & sour soup veg/non veg", price: "260/290", veg: true, desc: "Hot & sour soup is a spicy and hot soup made with mixed fresh vegetables and soy sauce" },
+                { name: "Manchow soup veg/non veg", price: "260/290", veg: true, desc: "Manchow soup made with vegetables, garlic, ginger, soy sauce and ground pepper" },
+                { name: "Patiala special tomato basil soup veg", price: "260", veg: true, desc: "Made with fresh basil and tomato topped up with cream" }
+            ],
+            "Salads": [
+                { name: "Green salad", price: "220", veg: true, desc: "Cucumber, tomato, onion, beetroot, carrot" },
+                { name: "Kuchumber salad", price: "220", veg: true, desc: "Kuchumber salad made of chopped tomatoes, cucumber and onions with some chilli pepper" },
+                { name: "Chickpea salad", price: "220", veg: true, desc: "Fresh veggies, herb and a zesty dressing add bold flavor to this chickpea salad" }
+            ],
+            "Chatar Patar": [
+                { name: "Chakhna platter", price: "480", veg: true, desc: "An assortment spicy and crunchy snack best with drinks" },
+                { name: "Peanut masala", price: "280", veg: true, desc: "Its basically an addictive combination of crunchy roasted peanuts, lime, red onion and chilli" },
+                { name: "French fries", price: "280", veg: true, desc: "A popular side snack made from potatoes that are cut into strips and deep fried they are served crispy and golden brown" },
+                { name: "Chatpata chinese bhel", price: "280", veg: true, desc: "It is made with fried noodles, veggies, sweet chilli sauce, seasoning & tangy" },
+                { name: "Crispy aloo mutter", price: "280", veg: true, desc: "Chef special potatoes and peas snack" }
+            ],
+           "Veg Starters - Tandoori": [
+                { name: "Patiala veg platter", price: "990", veg: true, desc: "A combination of the kebabs on offer. Perfect for those that would rather not have to decide", note: "Served on hot sizzler" },
+                { name: "Punjabi paneer tikka", price: "580", veg: true, desc: "Infused with herbs and spices, wrapped in multi flour batter and glazed golden in the tandoor" },
+                { name: "Kutti mirch da paneer tikka", price: "580", veg: true, desc: "Cottage cheese stuffed with herbs, pickle marinated with cream and roasted in tandoor" },
+                { name: "Paneer malai tikka", price: "580", veg: true, desc: "Made of soft paneer curds marinated in base of hang curd cream, spices and herbs" },
+                { name: "Chittey dahi de kebab", price: "580", veg: true, desc: "Kebar made of yogurt, cheese, blended with cardamom and coriander, deep fried" },
+                { name: "Hara bhara kebab", price: "540", veg: true, desc: "Made with spinach, green peas and cottage cheese, spiced with herbs & pan grilled" },
+                { name: "Tandoori soya malai chap tikka", price: "540", veg: true, desc: "Marinated in cream, cashewnut, green chilli, ginger, coriander and roasted in tandoor" },
+                { name: "Tandoori soya chap tikka", price: "540", veg: true, desc: "Chaap marinated in youghert and spices smoked and grilled in tandoor" },
+                { name: "Beetroot te peanut di tikki", price: "540", veg: true, desc: "Cheese and peanuts stuffed beetroot galletes, crumb fried" },
+                { name: "Malai broccoli tikka", price: "580", veg: true, desc: "Broccoli coated with malai marinade spices & cream roasted in tandoor" },
+                { name: "Bharwan khumb desi", price: "580", veg: true,desc: "Mushroom stuffed with cottage cheese, grated mushroom and spices , grilled to perfection"},
+                { name : "Punjabi stuffed aloo till tinka", price: "580",veg:true , desc:"seasame seeds coated potato stuffed with paneer, dry fruit,nuts,spices and cooked in tandoor"}
+            ],
+             "Veg Starters - Chinese": [
+                { name: "Veg american chopsuey", price: "520", veg: true, desc: "Crispy noodles, crunchy vegetables and sweet spicy sauce" },
+                { name: "Chilli paneer dry/gravy", price: "580", veg: true, desc: "Delicious Indo Chinese recipe where paneer is batter fried, tossed in spicy sauce" },
+                { name: "Cheese corn cigar roll", price: "580", veg: true, desc: "Crispy cigar stuffed with cottage cheese, processed cheese, corn, chef special spices" },
+                { name: "Soya chaap chilli dry", price: "520", veg: true, desc: "Soya chaap is batter fried and then tossed in spicy sauce mixture" },
+                { name: "Crispy broccoli in sweet chilli sauce", price: "520", veg: true, desc: "Fried broccoli in sweet chilli sauce is healthy asian starter" },
+                { name: "Chilli mushroom", price: "520", veg: true, desc: "Indo chilli crisp batter fried mushrooms and assorted vegetables are tossed in spicy tangy sauce" },
+                { name: "Veg cigar roll", price: "520", veg: true, desc: "Cheese, vegetables rolls with herbs stuffed in delicious crunchy roll" },
+                { name: "Veg spring roll", price: "520", veg: true, desc: "Saucy vegetables stuffed in delicious fried crunchy roll" },
+                { name: "Corn salt & pepper ",price:" 520", veg:true, desc:" Crunch of golden corn kernels,seasoned to perfection with a tantalizing blend of salt and pepper "},
+                { name: "Veg manchurian dry/gravy ",price:"520 ", veg:true, desc:"Indo chinese starter where fried vegetables dumplings are cooked with manchurian sauce  "},
+                { name: "Crispy chilli potato ",price:" 520", veg:true, desc:"Crisp fried potatoes tossed in sweet spicy tangy sauce  "},
+                { name: "Honey chilli potato ",price:"520 ", veg:true, desc:"Crisp potatoes tossed with chilli sauce , honey , ginger and garlic  "}
+            ],
+            "Non-Veg Starters - Tandoori": [
+                { name: "Patiala platter non veg", price: "1350", veg: false, desc: "A combination of the kebabs on offer. Perfect for those that would rather not have to decide", note: "Served on hot sizzler" },
+                { name: "Tandoori prawns", price: "850", veg: false, desc: "Classic tandoori prawns with aromatic spices" },
+                { name: "Kasundi fish tikka", price: "850", veg: false, desc: "River sole fish marinated in yogurt, aromatic Indian spices with a hint of mustard oil flavoured with kasundi" },
+                { name: "Ajwaini fish tikka", price: "850", veg: false, desc: "River sole fish marinated with yogurt, Indian spices flavoured with ajwain" },
+                { name: "Machchi redhi waali", price: "850", veg: false, desc: "River sole fish dipped in an ajwain flavoured gram flour batter and deep fried", note: "Amritsari Fish" },
+                { name: "Kings mutton chaap", price: "850", veg: false, desc: "Lamb chops, pot roasted and braised slowly in a perfectly balanced with an infusion of spices in tandoor", note: "3 pieces" },
+                { name: "Bauji de galauti kebab", price: "750", veg: false, desc: "Fine minced mutton, cardamom, saffron cooked on a traditional mahi tawa" },
+                { name: "Mutton chapli kebab", price: "750", veg: false, desc: "The name chapli is said to be derived from the pashto word, meaning flat alluding to the kebabs lite, round and flattened texture" },
+                { name: "Mutton seekh kebab ", price :"650 ",veg:false, desc: "Seekh of minced mutton a colorful grab with the flavours of coriander,tomatoes & mint " , note: "Without toss "},
+                { name: " Bauji de mutton seekh kebab", price :"650 ",veg:false, desc: " Seekh of minced mutton a colourful grab with the flavours of coriander , tomatoes and mint tossed with cheese and butter" ,note: "With toss "},
+                { name: " Kakori Kebab", price :" 650",veg:false, desc: "Extra fine minced flavoured with Indian spices " },
+                { name: " Tandoori Kukkad (half/full)", price :"520/840 ",veg:false, desc: "Classic Tandoori Chicken " },
+                { name: " Punjabi Murgh Bhatti", price :" 750",veg:false, desc: "Legs of chicken,yogurt,marinade,first cooked in the bhatti.The chicken is then finished on the tandoor " },
+                { name: " Chicken Seekh Kebab", price :"650 ",veg:false, desc: " Seekh of minced chicken a colourful grab with the flavour of coriander,tomatoes and mint",note:"without toss" },
+                { name: " Bauji de chicken seekh kebab", price :"650 ",veg:false, desc: "Seekh of minced chicken a colourful grab with the flavour of coriander,tomatoes and mint tossed with cheese and butter " , note :"with toss" },
+                { name: "Bhuna lehsuni chicken tikka ", price :"650 ",veg:false, desc: "Chicken marinated with burnt garlic and Indian spices roasted in the tandoor " },
+                { name: "Chicken kali mirch tikka ", price :"650 ",veg:false, desc: " chicken marinated in yogurt,cashewnut paste and chesse flavoured with black pepper and grilled in the tandoor" },
+                { name: "Chicken malai tikka ", price :" 650",veg:false, desc: "Chicken marinated in yogurt,cashewnnut paste and cheese cooked to perfection in the tandoor" },
+                { name: " Angarre chicken tikka", price :"650 ",veg:false, desc: "Chicken stepped in a marination of royal cumin enriched cream and hint of fresh coriander glazed in the tandoor " }
+
+            ],
+             "Non-Veg Starters - Chinese": [
+                { name: "Chilli garlic prawns", price: "850", veg: false, desc: "Chilli garlic prawns is a delicious indo chinese recipe where prawns are batter fried and then tossed in a spicy mixture with lots of garlic" },
+                { name: "Golden fried prawns", price: "850", veg: false, desc: "The traditional batter fried prawns" },
+                { name: "Fish salt & pepper", price: "750", veg: false, desc: "Deep fried sole fish coated with cooking wine chilli sauce and mixture of ginger garlic vinger, salt & pepper" },
+                { name: "Chicken american chopsuey", price: "650", veg: false, desc: "Crispy fried noodles with sweet and tangy sauce with chicken & half cooked sunny side up egg" },
+                { name: "Garlic chicken", price: "650", veg: false, desc: "Fried diced chicken tossed with hot garlic sauce" },
+                { name: "Crispy chicken", price: "650", veg: false, desc: "Crispy shredded fried chicken cooked in sweet sour and savoury seasoning sauce" },
+                { name: "Chicken cigar roll", price: "650", veg: false, desc: "The delicious crunchy roll from outside stuffed with chicken mince" },
+                { name : "Chilli chicken dry/gravy", price : " 650", veg:false , desc:" Delicious indo chinese recipe where chicken is battered fried and tossed in a spicy sauce"},
+                { name : " Chicken wings", price : "650 ", veg:false , desc:" Deep fried chicken wings served with hot garlic sauce"},
+                { name : "Drums of heaven ", price : "650 ", veg:false , desc:"Deep fried chicken wings tossed with hot garlic sauce "},
+                { name : " Egg chilli dry", price : " 550", veg:false , desc:" The delicious crunchy fried egg tossed with veggies"}
+            ],
+            "Vegetarian Curries": [
+                { name: "Patiala shahi kali dal", price: "550", veg: true, desc: "Classic dal makhani", note: "Authentic preparation" },
+                { name: "Patiala shahi peeli dal", price: "550", veg: true, desc: "Toor lentil served with tadka of burnt garlic browned onion, asafoetida tomato" },
+                { name: "Dhaba wali dal", price: "550", veg: true, desc: "Tempered mix lentil-chana and urad - Authentic dhaba style" },
+                { name: "Paneer khurchan", price: "550", veg: true, desc: "Cottage cheese, bell peppers and tomatoes, coriander seeds with semi dry gravy" },
+                { name: "Paneer kaleji", price: "650", veg: true, desc: "Chef ki pasand (chef special recipe)" },
+                { name: "Paneer butter masala", price: "550", veg: true, desc: "Cottage cheese coated with fine chopped onion, tomato and indian spices" },
+                { name: "Makhmali malai kofta", price: "650", veg: true, desc: "Cottage cheese kofta stuffed with clotted cream, pistachios and green chillies and full bodied cashewnut gravy" },
+                { name: "Mushroom hara pyaaz", price: "550", veg: true, desc: "Mushroom and onion simmered in tomato gravy" },
+                { name: "Sarson da saag te makkai di roti", price: "750", veg: true, desc: "Luscious green gravy made of mustard leaf cooked with onion and tomato based gravy", note: "Seasonal" },
+                {name: " Taka tak paneer labadar",price: " 550",veg:true,desc:"Cottage cheese in creamy gravy of tomatoes and onions ,seasoned with rare herbs and spices "},
+                {name: "Kadhai Paneer ",price: " 550",veg:true,desc:"Cottage cheese, bell pepper and tomatoes , coriander seeds draped in a creamy tomato gravy "},
+                {name: "Paneer makhani ",price: " 550",veg:true,desc:"Classic paneer makhani "},
+                {name: " Pyaari palak paneer",price: "550 ",veg:true,desc:" cottage cheese,richand creamy spinach and fenugreek sauce drizzled with dried fenugreek seed"},
+                {name: " Methi mutter malai",price: " 650",veg:true,desc:"Methi,green peas cooked in fresh cream and Indian spices "},
+                {name: "Punjabi kadhi pakora ",price: "550 ",veg:true,desc:"Drumpling onion and potatoes roundles buttermilk gravy with asafoetida and cumin seeds "},
+                {name: "Soya tawa chaap ",price: "550 ",veg:true,desc:" Soya bean chaap flavoured with exotic Indian spices and herbs"},
+                {name: " Kadhai chaap",price: "550 ",veg:true,desc:"Soya bean chaap flavoured with exotic Indian spices and herbs "},
+                {name: "Mutter mushroom di sabzi ",price: "550 ",veg:true,desc:" Mushroom and green peas simmered in tomato gravy served with juliennes of garlic,coriander and cream on top"},
+                {name: " Sabz diwan e handi(mix veg)",price: "550 ",veg:true,desc:"garden fresh vegetables cooked in a semi dry gravy with dry nuts and spices "},
+                {name: " Veg jalfarezi",price: "550 ",veg:true,desc:"Garden fresh vegetables cooked in a semi dry gravy with Indian spices "},
+                {name: "Dum aloo ",price: "550 ",veg:true,desc:" Old delhi inspired recipe of marinated potatoes simmered slowly in lip smacking tomato gravy"},
+                {name: "Aloo te bhuna jeera ",price: "550 ",veg:true,desc:"Chunky potatoes tempered with cumin seeds and butter  "},
+                {name: "Pindi choley ",price: " 550",veg:true,desc:" Chickpeas ,ajwain and kasuri methi,rocksalt and tempered with desi ghee"},
+                {name: "Lehsuni bhuttey palak ",price: " 550",veg:true,desc:" Tender corn niblets in spinach and garlic tempered butter gravy"},
+                {name: "Tawa paneer  ",price: " 550",veg:true,desc:"Tawa paneer is a semi dry curry made with bell peppers,onion,tomato and paneer cubs cooked on a flat skillet  "},
+            ],
+            "Non-Vegetarian Curries": [
+                { name: "Patiala chicken ", price: "680", veg: false, desc: "Patiala chicken is a punjabi recipe with a yogurt and spice marinade chicken in a cashew & creamy curry",note:"bone less" },
+                { name: "Chicken ghee roast ", price: "680", veg: false, desc: "Marinade chicken in yogurt, garlic, ginger, ground spices" ,note:"with bone"},
+                { name: "Chef special chicken tari wala (half/full)", price: "480/680", veg: false, desc: "Home made style chicken curry (with bone)", note:"with bone" },
+                { name: "Murgh haye tauba", price: "680", veg: false, desc: "A marinade chicken malai tikka with distinctive flavour of black pepper & corns", note :" Chicken kali mirch . Bone less only" },
+                { name: "Rara murgh ", price: "680", veg: false, desc: "Punjab di pasand tender chicken and spicy rich chicken keema",note:"with bone" },
+                { name: "Murgh lababdar", price: "680", veg: false, desc: "Chicken cooked in tomato masala perfectioned with the aromatic flavours of indian spices" ,note:"with bone/boneless"},
+                { name: "Murgh tikka masala", price: "680", veg: false, desc: "Chicken tikka tossed with onion and tomato masala" },
+                { name: "Patiala shahi murgh makhani (half/full)", price: "480/680", veg: false, desc: "With bone or boneless classic butter chicken" },
+                { name: "Rara meat", price: "750", veg: false, desc: "Tender mutton and mutton keema rich and spicy" },
+                { name: "Dahi wala mutton", price: "750", veg: false, desc: "Mutton curry in aromatic style",note:"mutton curry" },
+                { name: " Chicken di sabzi (half/full)",price: "480/680 ",veg: false, desc: " Dhaba style delicious chicken bones,creamy and perfectly spiced",note:"with bone"},
+                { name: " Bhuna meat",price: "750 ",veg: false, desc: "Juicy tender mutton "},
+                { name: "Mutton rogan josh ",price: " 750",veg: false, desc: " Mutton in authentically style"},
+                { name: " Chicken tawa masala",price: " 680",veg: false, desc: "Tawa chicken full of flavour cooked on a large skillet "},
+            ],
+            "Rice & Noodles": [
+                { name: "Mutton dum biryani (half/full)", price: "550/750", veg: false, desc: "Aromatic basmati rice cooked with tender mutton" },
+                { name: "Chicken dum biryani(half/full)", price: "400/550", veg: false, desc: "Aromatic basmati rice cooked with succulent chicken" },
+                { name: "Vegetable dum biryani(half/full)", price: "300/450", veg: true, desc: "Aromatic basmati rice cooked with fresh vegetables" },
+                { name: "Chilli garlic noodles vegetable/chicken", price: "350/400", desc: "Noodles cooked with chilli garlic sauce" },
+                { name: "Hakka noodles vegetable/chicken", price: "350/400", veg: true, desc: "Stir-fried noodles with vegetables or chicken" },
+                { name: "Fried rice vegetable/chicken", price: "350/400", desc: "Fluffy fried rice with aromatic spices" },
+                { name: "Jeera rice", price: "300", veg: true, desc: "Basmati rice cooked with cumin seeds" },
+                { name: "Peas pulao", price: "300", veg: true, desc: "Aromatic rice with fresh peas" },
+                { name: "Steam rice", price: "300", veg: true, desc: "Plain steamed basmati rice" }
+            ],
+            "Breads": [
+                { name: "Tandoori roti", price: "70", veg: true, desc: "Traditional Indian flatbread cooked in tandoor" },
+                { name: "Naan (butter/plain)", price: "120", veg: true, desc: "Soft and fluffy Indian bread" },
+                { name: "Lehsuni naan", price: "120", veg: true, desc: "Naan flavored with garlic and butter" },
+                { name: "Amritsari kulcha", price: "140", veg: true, desc: "Stuffed Indian bread with aromatic fillings" },
+                { name: "Bharwa parantha", price: "140", veg: true, desc: "Stuffed parantha with spiced vegetables" },
+                { name: "Lachcha parantha plain/pudina", price: "120", veg: true, desc: "Layered Indian bread, plain or mint flavored" },
+                { name: "Uff uff parantha", price: "120", veg: true, desc: "Spicy parantha with kali mirch, lal mirch, hari mirch",note:"Kali mirch/lal mirch/hari mirch" },
+                { name: "Missi roti", price: "90", veg: true, desc: "Gram flour Indian flatbread" },
+                { name: "Rumali roti", price: "70", veg: true, desc: "Thin and soft Indian bread" },
+                {name:  "Makkai di roti",price:"90",veg:true, desc:"Traditional corn flour flatbread",note:"seasonal"}
+                
+
+            ],
+            "Raita": [
+                { name: "Boondi raita", price: "220", veg: true, desc: "Yogurt with boondi pearls" },
+                { name: "Mix raita", price: "220", veg: true, desc: "Yogurt with mixed vegetables" },
+                { name: "Pineapple raita", price: "250", veg: true, desc: "Yogurt with fresh pineapple" },
+                { name: "Masala papad", price: "200", veg: true, desc: "Crispy papad with spices" },
+                { name: "Fried papad", price: "150", veg: true, desc: "Crispy fried papad" },
+                { name: "Roasted papad", price: "150", veg: true, desc: "Roasted papad" },
+        ],
+        "Meetha/Sweets":[
+                { name: "Gulab jamun", price: "220", veg: true, desc: "Traditional Indian sweet in sugar syrup" },
+                { name: "Ice cream", price: "220", veg: true, desc: "Creamy ice cream dessert" },
+                { name: "Gajar ka halwa", price: "220", veg: true, desc: "Traditional carrot pudding", note: "Seasonal" },
+                { name: "Sizzling walnut brownie with ice cream", price: "350", veg: true, desc: "Walnut brownie on sizzler with ice cream", note: "On sizzler" },
+                { name: "Kulfi faluda", price: "250", veg: true, desc: "Traditional frozen dessert with noodles" }
+        ],
+        };
+
+        function initializeCategories() {
+            const categoriesGrid = document.getElementById('categoriesGrid');
+            categoriesGrid.innerHTML = '';
+            
+            for (const category in menuData) {
+                const count = menuData[category].length;
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.onclick = () => showCategory(category);
+                card.innerHTML = `
+                    <div class="category-name">${category}</div>
+                    <div class="category-count">${count} items</div>
+                `;
+                categoriesGrid.appendChild(card);
+            }
+
+            // Initialize mobile number (change this to your actual number)
+            const mobileNumber = document.getElementById('mobileNumber');
+const phoneNumber = '+919811185999'; // for dialing (no spaces)
+const phoneDisplay = '+91 9811185999'; // for showing on screen
+
+mobileNumber.textContent = phoneDisplay; // shows correctly
+mobileNumber.onclick = () => {
+    window.location.href = `tel:${phoneNumber}`; // dials correctly
+};
+        }
+
+        function showCategory(category) {
+            const dishesSection = document.getElementById('dishesSection');
+            const dishesList = document.getElementById('dishesList');
+            const categoryTitle = document.getElementById('categoryTitle');
+            const categoriesSection = document.getElementById('categoriesSection');
+
+            categoryTitle.textContent = category;
+            dishesList.innerHTML = '';
+
+            const dishes = menuData[category];
+            dishes.forEach(dish => {
+                const dishCard = document.createElement('div');
+                dishCard.className = 'dish-card';
+                
+                let vegIndicator = '';
+                if (dish.veg === true) {
+                    vegIndicator = '<span class="veg-indicator" title="Vegetarian"></span>';
+                } else if (dish.veg === false) {
+                    vegIndicator = '<span class="nonveg-indicator" title="Non-Vegetarian"></span>';
+                }
+
+                dishCard.innerHTML = `
+                    <div class="dish-info">
+                        <div class="dish-header">
+                            ${vegIndicator}
+                            <span class="dish-name">${dish.name}</span>
+                        </div>
+                        <div class="dish-desc">${dish.desc}</div>
+                        ${dish.note ? `<span class="note">Note: ${dish.note}</span>` : ''}
+                    </div>
+                    <div class="dish-price">
+                        ₹${dish.price}
+                    </div>
+                `;
+                
+                dishesList.appendChild(dishCard);
+            });
+
+            categoriesSection.classList.remove('active');
+            dishesSection.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goBack() {
+            const categoriesSection = document.getElementById('categoriesSection');
+            const dishesSection = document.getElementById('dishesSection');
+            
+            // Remove active class from dishes section
+            dishesSection.classList.remove('active');
+            // Add active class to categories section
+            categoriesSection.classList.add('active');
+            
+            // Clear the dishes list
+            document.getElementById('dishesList').innerHTML = '';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Initialize on load
+        window.addEventListener('load', initializeCategories);
+
+        // Handle browser back button with history state management
+        let isOnDishesPage = false;
+
+        window.addEventListener('popstate', (event) => {
+            const dishesSection = document.getElementById('dishesSection');
+            if (dishesSection.classList.contains('active')) {
+                goBack();
+                isOnDishesPage = false;
+            }
+        });
+
+        // Override default back button behavior
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Backspace' || event.code === 'Backspace') {
+                const dishesSection = document.getElementById('dishesSection');
+                if (dishesSection.classList.contains('active')) {
+                    event.preventDefault();
+                    goBack();
+                    isOnDishesPage = false;
+                }
+            }
+        });
+
+        // Hardware back button for mobile (Cordova/Phonegap)
+        if (document.addEventListener) {
+            document.addEventListener('backbutton', onBackKeyDown, false);
+        }
+
+        function onBackKeyDown() {
+            const dishesSection = document.getElementById('dishesSection');
+            if (dishesSection.classList.contains('active')) {
+                goBack();
+                isOnDishesPage = false;
+            }
+        }
+
+        // Track page changes for better back button handling
+        const originalShowCategory = window.showCategory;
+        window.showCategory = function(category) {
+            isOnDishesPage = true;
+            history.pushState({page: 'dishes', category: category}, category, '#' + category);
+            originalShowCategory(category);
+        };
+
+        const originalGoBack = window.goBack;
+        window.goBack = function() {
+            isOnDishesPage = false;
+            history.pushState({page: 'categories'}, 'categories', '#');
+            originalGoBack();
+        };
+    </script>
+</body>
+</html>
